@@ -110,7 +110,7 @@
       "enabled": true,
       "showOnHome": true,
       "name": "Winter Wreath Making",
-      "tagline": "Make a fresh evergreen wreath and take it home. Dec 5 in Hudson or Dec 9 in Albany.",
+      "tagline": "Make a fresh evergreen wreath and take it home. Dec 9 in Albany.",
       "description": "You build a full wreath from fresh evergreens, juniper berries and pine cones, and finish it with a velvet ribbon. Anthony shows you each step as you go. The class runs about two hours, and you take your wreath home.",
       "image": "assets/winter-wreath.jpg",
       "imageAlt": "A fresh evergreen wreath of cedar, fir and juniper with blue berries, two large pine cones and a red velvet bow, hanging on a dark grey door beneath a brass knocker",
@@ -126,22 +126,6 @@
         "Food and drinks available for purchase during the class"
       ],
       "sessions": [
-        {
-          "id": "2026-12-05-1600",
-          "date": "2026-12-05",
-          "start": "16:00",
-          "seats": 12,
-          "venue": {
-            "name": "Quinnie's",
-            "address": {
-              "street": "834 NY-66",
-              "unit": "",
-              "city": "Hudson",
-              "state": "NY",
-              "zip": "12534"
-            }
-          }
-        },
         {
           "id": "2026-12-09-1830",
           "date": "2026-12-09",

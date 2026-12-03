@@ -67,7 +67,7 @@ describe("worker", () => {
     }
   });
 
-  it("serves the winter wreath class at /offers/winter-wreath with both dates on one page (Sat Dec 5 at Quinnie's, Hudson; Wed Dec 9 at Madison Pour House, Albany)", async () => {
+  it("serves the winter wreath class at /offers/winter-wreath with its one remaining date (Wed Dec 9 at Madison Pour House, Albany; the Sat Dec 5 Hudson date was taken down Dec 3 2026)", async () => {
     const r = await SELF.fetch("https://example.com/offers/winter-wreath");
     expect(r.status).toBe(200);
     const body = await r.text();
@@ -80,7 +80,6 @@ describe("worker", () => {
     const o = offers[0];
     expect(o).toMatchObject({ showOnHome: true, venue: null, priceCents: 12500 });
     expect(o.sessions).toEqual([
-      expect.objectContaining({ date: "2026-12-05", start: "16:00", seats: 12, venue: { name: "Quinnie's", address: expect.objectContaining({ street: "834 NY-66", city: "Hudson", zip: "12534" }) } }),
       expect.objectContaining({ date: "2026-12-09", start: "18:30", seats: 15, venue: { name: "Madison Pour House", address: expect.objectContaining({ street: "1110 Madison Ave", city: "Albany", zip: "12208" }) } }),
     ]);
     expect(o.included).toContain("Food and drinks available for purchase during the class");
