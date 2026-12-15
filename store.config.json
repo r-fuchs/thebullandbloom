@@ -107,8 +107,8 @@
     {
       "id": "winter-wreath-hudson-2026",
       "slug": "winter-wreath",
-      "enabled": true,
-      "showOnHome": true,
+      "enabled": false,
+      "showOnHome": false,
       "name": "Winter Wreath Making",
       "tagline": "Make a fresh evergreen wreath and take it home. Dec 9 in Albany.",
       "description": "You build a full wreath from fresh evergreens, juniper berries and pine cones, and finish it with a velvet ribbon. Anthony shows you each step as you go. The class runs about two hours, and you take your wreath home.",

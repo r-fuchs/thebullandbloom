@@ -67,24 +67,12 @@ describe("worker", () => {
     }
   });
 
-  it("serves the winter wreath class at /offers/winter-wreath with its one remaining date (Wed Dec 9 at Madison Pour House, Albany; the Sat Dec 5 Hudson date was taken down Dec 3 2026)", async () => {
-    const r = await SELF.fetch("https://example.com/offers/winter-wreath");
-    expect(r.status).toBe(200);
-    const body = await r.text();
-    expect(body).toContain("<title>Winter Wreath Making — The Bull and Bloom</title>");
-    expect(body).toContain('<meta property="og:url" content="https://thebullandbloom.com/offers/winter-wreath">');
-    expect(body).toContain('<meta property="og:image" content="https://thebullandbloom.com/assets/winter-wreath.jpg">');
-    expect(body).toContain('id="book-form"');
+  it("sends the retired winter wreath class page to the homepage and lists no class (its last date was Wed Dec 9 2026; switched off Dec 14 2026)", async () => {
+    const r = await SELF.fetch("https://example.com/offers/winter-wreath", { redirect: "manual" });
+    expect(r.status).toBe(302);
+    expect(r.headers.get("location")).toBe("/");
     const { offers } = await (await SELF.fetch("https://example.com/api/offers")).json() as any;
-    expect(offers.filter((x: any) => /wreath/.test(x.slug)).map((x: any) => x.slug)).toEqual(["winter-wreath"]);
-    const o = offers[0];
-    expect(o).toMatchObject({ showOnHome: true, venue: null, priceCents: 12500 });
-    expect(o.sessions).toEqual([
-      expect.objectContaining({ date: "2026-12-09", start: "18:30", seats: 15, venue: { name: "Madison Pour House", address: expect.objectContaining({ street: "1110 Madison Ave", city: "Albany", zip: "12208" }) } }),
-    ]);
-    expect(o.included).toContain("Food and drinks available for purchase during the class");
-    expect(o.included.some((t: string) => /no experience/.test(t))).toBe(true);
-    expect(o.included.join(" ")).not.toMatch(/refreshments/i);
+    expect(offers).toEqual([]);
   });
 
   it("sends the short-lived separate Albany address to the homepage, where the class card is", async () => {
