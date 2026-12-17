@@ -18,7 +18,8 @@ confirms is marked "repo".
   points at thebullandbloom.com. The 15-minute cron runs only on the deployed version. So the
   paid path, email, admin and hold expiry can only be proven in production.
 - A new migration must reach the production database before a version that needs it is
-  looked at. Additive ones are safe.
+  looked at. Even an additive one can fail against existing rows (a unique index over
+  duplicates) and block the release.
 - Repo: `wrangler.toml` has `workers_dev = true`, so the `workers.dev` address of the
   production Worker is on. The README calls it the "preview URL", but it is the production Worker.
 

@@ -52,10 +52,11 @@ test, apply pending migrations to the production database, then deploy. On a pus
 provider's live keys (Uber: all four `UBER_PROD_*`; Stripe: both `STRIPE_LIVE_*`) are uploaded
 when that provider's full set of secrets is present. A manual run uploads no Stripe or Uber keys
 and leaves the Worker's current ones.
-- Anything that changes the live Worker: `npm run deploy`, `wrangler deploy`, `wrangler versions
-  deploy` or `upload`, `wrangler secret put`, `delete` or `bulk`, `wrangler rollback`, the Deploy
-  workflow (push or manual run), a preview upload (it can block the next release). Each goes live
-  for customers. [written stop; guard G1 planned] *(Design, Dec 17 2026)* (stop: live)
+- Anything that changes the live Worker or its release: `npm run deploy`, `wrangler deploy`,
+  `versions deploy`, `secret put`, `delete` or `bulk`, `rollback`, the Deploy workflow (push or
+  manual run) go live for customers; `versions upload` does not, but its address uses the live
+  database and secrets and it can block the next release. [written stop; guard G1 planned]
+  *(Design, Dec 17 2026)* (stop: live)
 - Pushing or merging to `main`, here or on github.com: it runs the Deploy workflow. [written stop;
   guard G1 planned] *(Design, Dec 17 2026)* (stop: live)
 - Running anything in `scripts/`, whatever it does: they touch the real accounts (for example
@@ -67,7 +68,8 @@ and leaves the Worker's current ones.
 - Anything that spends or charges money (live Stripe calls, real Uber deliveries or quotes,
   ads, new paid Cloudflare resources). [written stop; guard G2 planned] *(Design, Dec 17 2026)*
   (stop: money)
-- Sending customer mail by hand, or posting on the store's Instagram or ad accounts. [written stop] *(Design, Dec 17 2026)* (stop: sent)
+- Sending, posting or sharing for the store under Ryan's or Anthony's name (customer mail,
+  Instagram, ads). [written stop] *(Design, Dec 17 2026)* (stop: sent)
 - Writing a secret into the repo (`.dev.vars` stays untracked), or pointing a test at a live
   service (tests use local fakes only). [written stop] *(Design, Dec 17 2026)*
 - Today nothing automatic stops a deploy, a merge or a manual run, here or on github.com: these
