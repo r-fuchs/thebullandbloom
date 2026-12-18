@@ -7,14 +7,13 @@ thebullandbloom.com: floral design by Anthony Demonia. A static site plus a Clou
 store (Hono, TypeScript, D1 database, Stripe payments, Uber Direct delivery, Resend email).
 Ryan Fuchs builds it; Anthony operates it. `README.md` is the fuller guide: read it before
 changing anything about deploys, secrets or config.
-- State file: none (`.github/workflows/deploy.yml` records how it ships).
-- Decisions file: none of its own. Numbered decisions (D11, D55, ...) sit in the spec's
+- State file: none. Decisions file: none of its own. Numbered decisions (D11, D55, ...) sit in the spec's
   "Decisions" section: for the store, section 3 of `docs/superpowers/specs/2026-09-07-store-design.md`.
   Add new ones there or in the dated spec of the feature that made them, never only in chat.
 - Specs and plans: every new feature gets a dated spec in `docs/superpowers/specs/` AND a dated
   plan in `docs/superpowers/plans/`, named `YYYY-MM-DD-<name>`, matching the existing ones.
-- Reference: `docs/reference/`. `rules-trace-2026-12-17.md` shows where each old rule went;
-  `preview-versions-and-live-worker.md` covers version addresses and what a preview upload does.
+- Reference: `docs/reference/`: `rules-trace-2026-12-17.md` (where each old rule went),
+  `preview-versions-and-live-worker.md` (version addresses, what a preview upload does).
 - Folders: `site/` (pages and images, served as is, no build step); `src/` (the Worker:
   `routes/`, `core/`, `adapters/`, `jobs/` for the 15-minute cron); `migrations/` (D1 schema,
   `NNNN_name.sql`, applied in order); `store.config.json` (menu, prices, delivery zones, classes
