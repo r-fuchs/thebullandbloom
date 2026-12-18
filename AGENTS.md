@@ -31,12 +31,13 @@ From the repo root after `npm ci`:
 
 Try it: there is no preview, so he cannot try a version first (building one is issue #27); a change is tried locally with `npm run dev`
 Handover check: `handover/check.sh release-next` (tested by `handover/test.sh`)
-Live version: `handover/live.sh` (the last successful Deploy run; the Worker does not report its own version)
+Live version: `handover/live.sh` (the last finished Deploy run, only if it succeeded; the Worker does not report its own version)
 A version waits as the draft pull request from `release-next`, aimed at `main`; the check is true
-for one moment only. A push to `main` is production; the `workers.dev` address is the live Worker
+at its last read only. A push to `main` is production; the `workers.dev` address is the live Worker
 and database, and Cloudflare version addresses share its database and secrets (a trial booking
 there makes a real hold; `docs/reference/`). A version lands only when `main` has not moved since
-it was shown (`handover ready-to-land` checks); the merge makes a new commit: `--lands-by content`.
+it was shown: run the check again just before landing, then `handover ready-to-land`. The merge
+makes a new commit: `--lands-by content`.
 
 ## Objective and ranked list
 
