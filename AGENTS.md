@@ -5,51 +5,51 @@
 
 thebullandbloom.com: floral design by Anthony Demonia. A static site plus a Cloudflare Worker
 store (Hono, TypeScript, D1 database, Stripe payments, Uber Direct delivery, Resend email).
-Ryan Fuchs builds it; Anthony operates it. `README.md` is the fuller guide: read it before
-changing anything about deploys, secrets or config.
-- State file: none. Decisions file: none of its own. Numbered decisions (D11, D55, ...) sit in the spec's
-  "Decisions" section: for the store, section 3 of `docs/superpowers/specs/2026-09-07-store-design.md`.
-  Add new ones there or in the dated spec of the feature that made them, never only in chat.
-- Specs and plans: every new feature gets a dated spec in `docs/superpowers/specs/` AND a dated
-  plan in `docs/superpowers/plans/`, named `YYYY-MM-DD-<name>`, matching the existing ones.
-- Reference: `docs/reference/`: `rules-trace-2026-12-17.md` (where each old rule went),
-  `preview-versions-and-live-worker.md` (version addresses, what a preview upload does).
-- Folders: `site/` (pages and images, served as is, no build step); `src/` (the Worker:
-  `routes/`, `core/`, `adapters/`, `jobs/` for the 15-minute cron); `migrations/` (D1 schema,
-  `NNNN_name.sql`, applied in order); `store.config.json` (menu, prices, delivery zones, classes
-  under `offers`, mail sender); `tests/` (mirrors `src/`, `tests/fakes/` stands in for outside
-  services); `scripts/` (one-off scripts that touch the real Cloudflare, Stripe, Google and
-  Uber accounts).
+Ryan Fuchs builds it; Anthony operates it. `README.md` is the fuller guide: read it before changing
+deploys, secrets or config.
+- State file: none. Decisions file: none of its own. Numbered decisions (D11, ...) go in a spec's "Decisions" section (the store's: section 3 of `docs/superpowers/specs/2026-09-07-store-design.md`),
+  never only in chat.
+- Every new feature gets a dated spec in `docs/superpowers/specs/` AND a dated plan in
+  `docs/superpowers/plans/`, named `YYYY-MM-DD-<name>`, like the existing ones.
+- Reference: `docs/reference/` (`rules-trace-2026-12-17.md`; `preview-versions-and-live-worker.md`).
+- Folders: `site/` (pages and images, no build step); `src/` (the Worker: `routes/`, `core/`,
+  `adapters/`, `jobs/` for the 15-minute cron); `migrations/` (D1 schema, `NNNN_name.sql`, in
+  order); `store.config.json` (menu, prices, delivery zones, classes under `offers`, mail
+  sender); `tests/` (mirrors `src/`; `tests/fakes/` stands in for outside services);
+  `scripts/` (one-off scripts that touch the real Cloudflare, Stripe, Google, Uber accounts).
 
 ## How to check a change
 
-Run from the repo root after `npm ci`:
+From the repo root after `npm ci`:
 - `npm run typecheck` (`tsc --noEmit`): prints nothing and exits 0 when it passes.
-- `npm test` (`vitest run`, local workerd with a throwaway D1, fake keys, touches no remote):
-  ends with "Test Files 50 passed (50), Tests 475 passed (475)" on 2026-12-17. The Deploy
-  workflow runs these same two steps and stops before publishing if either fails.
-- There is no lint script. `npm run dev` (`wrangler dev`) serves locally and needs `.dev.vars`.
+- `npm test` (`vitest run`, local workerd, throwaway D1, fake keys, no remote): ends with "Test
+  Files 50 passed (50), Tests 475 passed (475)" on 2026-12-17. The Deploy workflow runs both.
+- No lint script. `npm run dev` (`wrangler dev`) serves locally and needs `.dev.vars`.
 
 ## Where Ryan tries it
 
-None yet: a push to `main` is production. There is no preview. The `workers.dev` address in the
-README is the live Worker and the live database. Cloudflare version addresses share the live
-database and secrets too; a trial booking there makes a real hold (`docs/reference/`). Landing on
-`main` publishes the store. Building a preview is issue #27 ("Build a preview of the store, so a
-change can be looked at before it is live"). Until then, a change is seen locally (`npm run dev`).
+Try it: there is no preview, so he cannot try a version first (building one is issue #27)
+Handover check: `handover/check.sh release-next`
+Live version: `git fetch -q origin main && git rev-parse origin/main`
+A version waits as the draft pull request from the branch `release-next`. A push to `main` is
+production; the `workers.dev` address in the README is the live Worker and database, and
+Cloudflare version addresses share its database and secrets (a trial booking there makes a real
+hold; `docs/reference/`). A version lands by merging that pull request on GitHub, which makes a
+new commit with the same content: open the handover with `--lands-by content`. Test the check
+with `handover/test.sh`.
 
 ## Objective and ranked list
 
-Objective: not set yet. The ranked list is the open issue list of `r-fuchs/thebullandbloom` on
-GitHub, top to bottom; no label or board sets the order yet.
+Objective: not set yet
+Ranked list: issues r-fuchs/thebullandbloom, order in #0
+(`#0`: the pinned ordering issue, not opened yet.)
 
 ## What must never happen here
 
-What the pipeline does (`.github/workflows/deploy.yml`): a push to `main` and a manual run both
-test, apply pending migrations to the production database, then deploy. On a push only, a
-provider's live keys (Uber: all four `UBER_PROD_*`; Stripe: both `STRIPE_LIVE_*`) are uploaded
-when that provider's full set of secrets is present. A manual run uploads no Stripe or Uber keys
-and leaves the Worker's current ones.
+The pipeline (`.github/workflows/deploy.yml`): a push to `main` and a manual run both test, apply
+pending migrations to the production database, then deploy. On a push only, a provider's live keys
+(Uber: all four `UBER_PROD_*`; Stripe: both `STRIPE_LIVE_*`) are uploaded, and only when its full
+set of secrets is present. A manual run uploads no Stripe or Uber keys.
 - Anything that changes the live Worker or its release: `npm run deploy`, `wrangler deploy`,
   `versions deploy`, `secret put`, `delete` or `bulk`, `rollback`, the Deploy workflow (push or
   manual run) go live for customers; `versions upload` does not, but its address uses the live
