@@ -8,7 +8,7 @@ store (Hono, TypeScript, D1 database, Stripe payments, Uber Direct delivery, Res
 Ryan Fuchs builds it; Anthony operates it. `README.md` is the fuller guide: read it before
 changing anything about deploys, secrets or config.
 - State file: none (`.github/workflows/deploy.yml` records how it ships).
-- Decisions file: none of its own. Decisions carry numbers (D11, D55, ...) in the spec's
+- Decisions file: none of its own. Numbered decisions (D11, D55, ...) sit in the spec's
   "Decisions" section: for the store, section 3 of `docs/superpowers/specs/2026-09-07-store-design.md`.
   Add new ones there or in the dated spec of the feature that made them, never only in chat.
 - Specs and plans: every new feature gets a dated spec in `docs/superpowers/specs/` AND a dated
@@ -34,16 +34,15 @@ Run from the repo root after `npm ci`:
 ## Where Ryan tries it
 
 None yet: a push to `main` is production. There is no preview. The `workers.dev` address in the
-README is the live Worker and the live database. Cloudflare version addresses also share the live
-database and secrets, so a trial booking there makes a real hold (see `docs/reference/`).
-Landing on `main` publishes the store. Building a preview is issue #27 ("Build a preview of the
-store, so a change can be looked at before it is live"). Until it exists, a change is seen
-locally with `npm run dev`.
+README is the live Worker and the live database. Cloudflare version addresses share the live
+database and secrets too; a trial booking there makes a real hold (`docs/reference/`). Landing on
+`main` publishes the store. Building a preview is issue #27 ("Build a preview of the store, so a
+change can be looked at before it is live"). Until then, a change is seen locally (`npm run dev`).
 
 ## Objective and ranked list
 
-Objective: not set yet. The ranked list is the repository's open issue list on GitHub
-(`r-fuchs/thebullandbloom`), read top to bottom; no label or board sets the order yet.
+Objective: not set yet. The ranked list is the open issue list of `r-fuchs/thebullandbloom` on
+GitHub, top to bottom; no label or board sets the order yet.
 
 ## What must never happen here
 
