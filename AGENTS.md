@@ -12,7 +12,7 @@ deploys, secrets or config.
   spec of the feature that made them, never only in chat.
 - Every new feature gets a dated spec in `docs/superpowers/specs/` AND a dated plan in
   `docs/superpowers/plans/`, named `YYYY-MM-DD-<name>`, like the existing ones.
-- Reference: `docs/reference/` (rules trace, deploy pipeline, preview versions and the live Worker).
+- Reference: `docs/reference/` (rules trace, deploy pipeline, preview versions, live Worker).
 - Folders: `site/` (pages and images, no build step); `src/` (the Worker: `routes/`, `core/`,
   `adapters/`, `jobs/` for the 15-minute cron); `migrations/` (D1 schema, `NNNN_name.sql`, in
   order); `store.config.json` (menu, prices, delivery zones, classes under `offers`, mail
@@ -36,8 +36,7 @@ A version waits as the draft pull request from `release-next`, aimed at `main`; 
 at its last read only. A push to `main` is production; the `workers.dev` address is the live Worker
 and database, and Cloudflare version addresses share its database and secrets (a trial booking
 there makes a real hold; `docs/reference/`). A version lands only when `main` has not moved since
-it was shown: run the check again just before landing, then `handover ready-to-land`. The merge
-makes a new commit: `--lands-by content`.
+it was shown: run the check again just before landing, then `handover ready-to-land`. The merge makes a new commit (`--lands-by content`).
 
 ## Objective and ranked list
 
