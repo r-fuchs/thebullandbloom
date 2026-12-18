@@ -72,7 +72,7 @@ uploads the live Stripe and Uber keys, a manual run leaves the Worker's current 
   service (tests use local fakes only). [written stop] *(Design, Dec 17 2026)*
 - Today nothing automatic stops a deploy, a merge or a manual run, here or on github.com: these
   are written stops until guard G1 is built. GitHub's own protection (a rule on `main`, a
-  required approval on the deploy job) is not on. *(Design, Dec 17 2026)*
+  required reviewer on the deploy job) is not on. *(Design, Dec 17 2026)*
 
 ## Exceptions
 
